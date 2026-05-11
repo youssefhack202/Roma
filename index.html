@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يا مريم 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Lateef:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--c1:#ff2d78;--c2:#ff6b9d;--c3:#c44dff;--c4:#ff9a3c;--c5:#00d4ff;--dark:#0d0010;--card:#1a0020;}
+body{background:var(--dark);font-family:'Tajawal',sans-serif;color:#fff;min-height:100vh;overflow-x:hidden;}
+
+.bg-aura{position:fixed;inset:0;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 20% 30%,rgba(255,45,120,0.25),transparent 60%),
+             radial-gradient(ellipse 60% 80% at 80% 70%,rgba(196,77,255,0.2),transparent 60%),
+             radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,212,255,0.08),transparent 70%);
+  animation:aura 8s ease-in-out infinite alternate;}
+@keyframes aura{0%{filter:hue-rotate(0deg);}100%{filter:hue-rotate(40deg);}}
+
+canvas#c{position:fixed;inset:0;z-index:1;pointer-events:none;}
+
+.stars{position:fixed;inset:0;z-index:0;overflow:hidden;}
+.star{position:absolute;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite alternate;}
+@keyframes twinkle{0%{opacity:0.1;transform:scale(0.8);}100%{opacity:1;transform:scale(1.4);}}
+
+.wrapper{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;}
+
+#titleScreen{display:flex;flex-direction:column;align-items:center;gap:1.8rem;animation:fadeInUp 1.2s cubic-bezier(.22,1,.36,1) both;}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+
+.badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,rgba(255,45,120,0.2),rgba(196,77,255,0.2));border:1px solid rgba(255,45,120,0.5);border-radius:50px;padding:0.45rem 1.3rem;font-size:0.82rem;color:rgba(255,200,220,0.9);letter-spacing:0.1em;animation:badgeGlow 2s ease-in-out infinite;}
+@keyframes badgeGlow{0%,100%{box-shadow:0 0 12px rgba(255,45,120,0.3);}50%{box-shadow:0 0 30px rgba(255,45,120,0.7);}}
+
+.big-title{font-family:'Lateef',serif;font-size:clamp(3.5rem,12vw,6rem);text-align:center;background:linear-gradient(135deg,#ff6b9d,#c44dff,#00d4ff,#ff9a3c,#ff6b9d);background-size:400% 400%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradshift 5s ease infinite;line-height:1.1;filter:drop-shadow(0 0 35px rgba(255,45,120,0.6));}
+@keyframes gradshift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
+
+.env-btn{position:relative;cursor:pointer;width:220px;height:155px;animation:floatEnv 3.5s ease-in-out infinite;filter:drop-shadow(0 0 25px rgba(255,45,120,0.7)) drop-shadow(0 0 50px rgba(196,77,255,0.4));transition:filter 0.3s;}
+.env-btn:hover{filter:drop-shadow(0 0 40px rgba(255,45,120,1)) drop-shadow(0 0 80px rgba(196,77,255,0.7));animation-play-state:paused;transform:scale(1.06);}
+@keyframes floatEnv{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-18px) rotate(2deg);}}
+
+.open-btn{padding:1.1rem 3.5rem;font-family:'Tajawal',sans-serif;font-size:1.15rem;font-weight:800;background:linear-gradient(135deg,var(--c1),var(--c3),var(--c4));background-size:200% 200%;animation:gradshift 3s ease infinite,btnGlow 2s ease-in-out infinite;border:none;border-radius:50px;color:#fff;cursor:pointer;letter-spacing:0.05em;position:relative;overflow:hidden;transition:transform 0.2s;}
+.open-btn:hover{transform:scale(1.08);}
+.open-btn:active{transform:scale(0.95);}
+@keyframes btnGlow{0%,100%{box-shadow:0 0 30px rgba(255,45,120,0.6),0 0 60px rgba(196,77,255,0.4);}50%{box-shadow:0 0 60px rgba(255,45,120,0.9),0 0 120px rgba(196,77,255,0.7);}}
+.open-btn::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:rgba(255,255,255,0.15);transform:skewX(-20deg);animation:shine 3s ease-in-out infinite;}
+@keyframes shine{0%,100%{left:-60%;}50%{left:120%;}}
+
+.hint{font-size:0.9rem;color:rgba(255,255,255,0.4);letter-spacing:0.08em;animation:pulse 2.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:0.3;}50%{opacity:0.8;}}
+
+/* LETTER */
+#letter{display:none;max-width:580px;width:100%;background:linear-gradient(145deg,rgba(26,0,40,0.97),rgba(18,0,30,0.99));border-radius:28px;border:1px solid rgba(255,45,120,0.25);padding:2.5rem 2.2rem;box-shadow:0 0 80px rgba(255,45,120,0.25),0 0 160px rgba(196,77,255,0.15),inset 0 1px 0 rgba(255,255,255,0.08);text-align:right;position:relative;overflow:hidden;animation:letterReveal 0.9s cubic-bezier(.22,1,.36,1) both;}
+@keyframes letterReveal{from{opacity:0;transform:scale(0.8) rotateY(10deg);}to{opacity:1;transform:scale(1) rotateY(0);}}
+
+.letter-glow{position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(255,45,120,0.04) 25%,rgba(196,77,255,0.04) 50%,rgba(0,212,255,0.04) 75%,transparent);animation:rotate 10s linear infinite;pointer-events:none;}
+@keyframes rotate{to{transform:rotate(360deg);}}
+
+.letter-border-top{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c3),var(--c1),var(--c4),var(--c5),var(--c3));background-size:300% 100%;animation:borderFlow 3s linear infinite;}
+@keyframes borderFlow{to{background-position:-300% 0;}}
+
+.letter-name{font-family:'Lateef',serif;font-size:3.2rem;background:linear-gradient(135deg,#ff6b9d,#c44dff,#00d4ff);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradshift 4s ease infinite;filter:drop-shadow(0 0 12px rgba(255,107,157,0.5));}
+
+.divider{display:flex;align-items:center;gap:10px;margin:1rem 0 1.5rem;direction:ltr;}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(255,45,120,0.5),transparent);}
+.dh{font-size:20px;animation:hb 1.2s ease-in-out infinite;}
+@keyframes hb{0%,100%{transform:scale(1);}50%{transform:scale(1.5);}}
+
+.letter-body{font-size:1.06rem;line-height:2.1;color:rgba(255,255,255,0.88);}
+.letter-body p{margin-bottom:1.2rem;opacity:0;transform:translateX(25px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.letter-body p.appear{opacity:1;transform:translateX(0);}
+
+.hl-pink{color:#ff6b9d;font-weight:700;text-shadow:0 0 20px rgba(255,107,157,0.8);}
+.hl-purple{color:#d47fff;font-weight:700;text-shadow:0 0 20px rgba(196,77,255,0.8);}
+.hl-gold{color:#ffd67a;font-weight:700;text-shadow:0 0 20px rgba(255,200,50,0.7);}
+
+.promise-box{background:linear-gradient(135deg,rgba(255,45,120,0.1),rgba(196,77,255,0.1),rgba(0,212,255,0.08));border:1px solid rgba(255,45,120,0.3);border-right:4px solid;border-image:linear-gradient(180deg,var(--c1),var(--c3)) 1;border-radius:0 16px 16px 0;padding:1.3rem 1.5rem;margin:1.5rem 0;opacity:0;transform:translateX(25px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.promise-box.appear{opacity:1;transform:translateX(0);}
+.promise-box p{margin:0!important;color:rgba(255,255,255,0.95);font-weight:600;opacity:1!important;transform:none!important;}
+
+.love-line{font-size:1.5rem;font-weight:900;background:linear-gradient(135deg,#ff2d78,#ff9a3c,#c44dff,#00d4ff);background-size:300% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradshift 3s ease infinite;filter:drop-shadow(0 0 20px rgba(255,45,120,0.8));}
+
+.signature{margin-top:1.8rem;text-align:left;opacity:0;transition:opacity 0.9s ease;}
+.signature.appear{opacity:1;}
+.signature span{font-family:'Lateef',serif;font-size:2rem;background:linear-gradient(135deg,#ff6b9d,#c44dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.signature small{display:block;font-size:0.78rem;color:rgba(255,255,255,0.35);margin-top:5px;letter-spacing:0.1em;}
+
+/* Burst */
+.burst{position:fixed;pointer-events:none;z-index:999;}
+.bp{position:absolute;font-size:24px;animation:bpA var(--dur) ease forwards;}
+@keyframes bpA{0%{opacity:1;transform:translate(0,0) scale(0) rotate(0deg);}50%{opacity:1;transform:translate(var(--tx),var(--ty)) scale(1.5) rotate(var(--rot));}100%{opacity:0;transform:translate(calc(var(--tx)*1.9),calc(var(--ty)*1.9 + 90px)) scale(0.2) rotate(calc(var(--rot)*2));}}
+</style>
+</head>
+<body>
+
+<div class="bg-aura"></div>
+<div class="stars" id="stars"></div>
+<canvas id="c"></canvas>
+
+<div class="wrapper">
+  <div id="titleScreen">
+    <div class="big-title">يا مريم<br>عندي كلام</div>
+
+    <div class="env-btn" onclick="openLetter()">
+      <svg viewBox="0 0 220 155" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%">
+        <defs>
+          <linearGradient id="eg1" x1="0" y1="0" x2="220" y2="155" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff2d78"/><stop offset="50%" stop-color="#c44dff"/><stop offset="100%" stop-color="#00d4ff"/>
+          </linearGradient>
+          <linearGradient id="eg2" x1="0" y1="0" x2="220" y2="155" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#2a0045"/><stop offset="100%" stop-color="#150030"/>
+          </linearGradient>
+          <linearGradient id="eg3" x1="0" y1="0" x2="220" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ff2d78" stop-opacity="0.15"/><stop offset="50%" stop-color="#c44dff" stop-opacity="0.2"/><stop offset="100%" stop-color="#00d4ff" stop-opacity="0.15"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="10" width="214" height="135" rx="14" fill="url(#eg2)" stroke="url(#eg1)" stroke-width="2.5"/>
+        <!-- corner triangles -->
+        <path d="M3 10 L80 82" stroke="rgba(255,45,120,0.35)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <path d="M217 10 L140 82" stroke="rgba(196,77,255,0.35)" stroke-width="1.5" stroke-dasharray="4,4"/>
+        <path d="M3 145 L80 82" stroke="rgba(0,212,255,0.25)" stroke-width="1"/>
+        <path d="M217 145 L140 82" stroke="rgba(255,154,60,0.25)" stroke-width="1"/>
+        <!-- V flap -->
+        <path d="M3 10 L110 88 L217 10" fill="url(#eg3)" stroke="url(#eg1)" stroke-width="2"/>
+        <!-- heart -->
+        <text x="110" y="130" text-anchor="middle" font-size="36">💌</text>
+        <!-- sparkles -->
+        <text x="18" y="40" font-size="16" opacity="0.9">✨</text>
+        <text x="185" y="40" font-size="16" opacity="0.9">✨</text>
+        <text x="12" y="135" font-size="12" opacity="0.6">💫</text>
+        <text x="196" y="135" font-size="12" opacity="0.6">💫</text>
+        <text x="108" y="28" font-size="10" text-anchor="middle" opacity="0.5">🌸</text>
+      </svg>
+    </div>
+
+    <button class="open-btn" onclick="openLetter()">افتح الرسالة 💕</button>
+    <div class="hint">أو اضغط على الظرف</div>
+  </div>
+
+  <div id="letter">
+    <div class="letter-glow"></div>
+    <div class="letter-border-top"></div>
+    <div class="letter-name"> بنوتي </div>
+    <div class="divider"><span class="dh">💖</span></div>
+    <div class="letter-body">
+      <p>أنا عارف إن الكلام مش هيكفي،<br>وإن مهما اعتذرت او اتكلمت مش هتقتنعي اوي عشان كل مره بقول نفس الكلام<br>
+      بس محتاج تعرفي إني <span class="hl-pink">اليوم بيكون ملوش  طعم </span> لما بأحس إنك زعلانه مني.</p>
+
+      <p>إهمالي وانشغالي وكلامي اللي بيجرحك…<br>ده مش بسبب إنك مش مهمة،<br>
+      بالعكس، إنتي <span class="hl-purple">أهم حاجة في حياتي</span>،<br>
+     بس انشغالي ي حبيبي دا بيكون بسبب الكليه او مشاكل البيت و اي كلام وحش تاني صدقيني مش بكون قاصد اني ازعلك او اخليكي تفكري ف حاجات مش صح</p>
+
+      <div class="promise-box" id="pb">
+        <p>⭐ وعد إني هحاول أكون أحسن — هأكون موجود و جمبك     .</p>
+      </div>
+
+      <p>أنا مش بس عايزك تسامحيني،<br>
+      أنا عايزك <span class="hl-gold">تصدقيني</span> لما بقولك…</p>
+
+      <p class="love-line">بعشقك يا روحي ❤️‍🔥</p>
+    </div>
+    <div class="signature" id="sig">
+      <span>from </span>
+      <small>Youssef Ehab</small>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Stars */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<130;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*3+0.8;
+  s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;background:hsl(${Math.random()*80+290},80%,80%);--d:${Math.random()*4+1.5}s;animation-delay:${Math.random()*5}s;`;
+  starsEl.appendChild(s);
+}
+
+/* Particles */
+const cv=document.getElementById('c');const cx=cv.getContext('2d');
+let W,H,pts=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();window.addEventListener('resize',resize);
+const COLS=['#ff2d78','#c44dff','#00d4ff','#ff9a3c','#ff6b9d','#fff','#a78bfa','#f472b6'];
+function rnd(a,b){return a+Math.random()*(b-a);}
+function newPt(){return{x:rnd(0,W),y:rnd(-30,-5),vx:rnd(-0.7,0.7),vy:rnd(0.4,2),size:rnd(3,13),color:COLS[Math.floor(Math.random()*COLS.length)],shape:Math.random()<0.4?'heart':Math.random()<0.5?'star':'circle',rot:rnd(0,Math.PI*2),rotV:rnd(-0.04,0.04),alpha:rnd(0.3,0.85),wave:rnd(0,Math.PI*2),waveS:rnd(0.02,0.06)};}
+for(let i=0;i<90;i++){let p=newPt();p.y=rnd(0,H);pts.push(p);}
+
+function heart(x,y,r){cx.beginPath();cx.moveTo(x,y+r*.25);cx.bezierCurveTo(x,y-r*.5,x-r*1.1,y-r*.5,x-r*1.1,y-r*.1);cx.bezierCurveTo(x-r*1.1,y+r*.4,x,y+r*.9,x,y+r*.9);cx.bezierCurveTo(x,y+r*.9,x+r*1.1,y+r*.4,x+r*1.1,y-r*.1);cx.bezierCurveTo(x+r*1.1,y-r*.5,x,y-r*.5,x,y+r*.25);cx.fill();}
+function star(x,y,r){cx.beginPath();for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2,a2=(i+.5)*Math.PI*2/5-Math.PI/2;i===0?cx.moveTo(x+r*Math.cos(a),y+r*Math.sin(a)):cx.lineTo(x+r*Math.cos(a),y+r*Math.sin(a));cx.lineTo(x+r*.4*Math.cos(a2),y+r*.4*Math.sin(a2));}cx.closePath();cx.fill();}
+
+function tick(){
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.wave+=p.waveS;p.x+=p.vx+Math.sin(p.wave)*.5;p.y+=p.vy;p.rot+=p.rotV;
+    if(p.y>H+30)Object.assign(p,newPt());
+    cx.save();cx.globalAlpha=p.alpha;cx.fillStyle=p.color;cx.translate(p.x,p.y);cx.rotate(p.rot);
+    if(p.shape==='heart')heart(0,0,p.size);
+    else if(p.shape==='star')star(0,0,p.size);
+    else{cx.beginPath();cx.arc(0,0,p.size/2,0,Math.PI*2);cx.fill();}
+    cx.restore();
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+
+function burst(ex,ey){
+  const b=document.createElement('div');b.className='burst';b.style.left=ex+'px';b.style.top=ey+'px';document.body.appendChild(b);
+  const em=['❤️','💖','💗','💕','💝','🌸','✨','💫','🌟','💜','🔥','💞','🌺','⭐','🎀'];
+  for(let i=0;i<22;i++){
+    const h=document.createElement('div');h.className='bp';h.textContent=em[Math.floor(Math.random()*em.length)];
+    const ang=Math.random()*Math.PI*2,dist=70+Math.random()*110;
+    h.style.setProperty('--tx',Math.cos(ang)*dist+'px');h.style.setProperty('--ty',Math.sin(ang)*dist+'px');
+    h.style.setProperty('--rot',(Math.random()*400-200)+'deg');h.style.setProperty('--dur',(0.9+Math.random()*.7)+'s');
+    h.style.animationDelay=Math.random()*.18+'s';b.appendChild(h);
+  }
+  setTimeout(()=>b.remove(),2200);
+}
+
+let opened=false;
+function openLetter(){
+  if(opened)return;opened=true;
+  const ts=document.getElementById('titleScreen');
+  const rect=ts.getBoundingClientRect();
+  burst(rect.left+rect.width/2,rect.top+rect.height/2);
+  burst(rect.left+rect.width/2+60,rect.top+rect.height/2-40);
+  burst(rect.left+rect.width/2-60,rect.top+rect.height/2-40);
+  ts.style.transition='all 0.7s cubic-bezier(.22,1,.36,1)';
+  ts.style.opacity='0';ts.style.transform='scale(0.75) translateY(-30px)';
+  setTimeout(()=>{
+    ts.style.display='none';
+    const lt=document.getElementById('letter');lt.style.display='block';
+    const paras=lt.querySelectorAll('.letter-body p');
+    paras.forEach((p,i)=>setTimeout(()=>p.classList.add('appear'),250+i*380));
+    setTimeout(()=>document.getElementById('pb').classList.add('appear'),250+paras.length*380);
+    setTimeout(()=>document.getElementById('sig').classList.add('appear'),250+paras.length*380+450);
+    let bc=0;const ib=setInterval(()=>{if(bc++>6)clearInterval(ib);burst(Math.random()*innerWidth,Math.random()*innerHeight*.6);},1000);
+  },750);
+}
+document.addEventListener('click',e=>{if(opened)burst(e.clientX,e.clientY);});
+</script>
+</body>
+</html>
